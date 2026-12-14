@@ -41,18 +41,15 @@ class AsyncClientTest extends AbstractUnitTestCase {
     $this->assertEquals($client1, $client2);
   }
 
-  public function testCurlOptions() {
+  public function testRequestOptions() {
     $async_client = AsyncClient::getInstance()->getClient();
-    $expected_handler = HandlerStack::create(new CurlHandler([
-      'options' => [
-        CURLOPT_CONNECTTIMEOUT => 10,
-        CURLOPT_TIMEOUT => 60,
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_HEADER => true,
-        CURLOPT_CAINFO => Api::instance()->getHttpClient()->getCaBundlePath(),
-      ]
-    ]));
+    $expected_handler = HandlerStack::create(new CurlHandler());
 
     $this->assertEquals($expected_handler, $async_client->getConfig()['handler']);
+    $this->assertSame(10, $async_client->getConfig('connect_timeout'));
+    $this->assertSame(60, $async_client->getConfig('timeout'));
+    $this->assertSame(
+      Api::instance()->getHttpClient()->getCaBundlePath(),
+      $async_client->getConfig('verify'));
   }
 }
