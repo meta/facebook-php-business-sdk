@@ -931,6 +931,12 @@ class UserData implements ArrayAccess {
   }
 
   public function normalize() {
+    // capi-param-builder 1.3.1 exposes its constants through ParamBuilder's
+    // bootstrap rather than PSR-4. Keep normalization independent of whether
+    // Event::setRequestContext() has already instantiated that class.
+    if (!class_exists(PII_DATA_TYPE::class)) {
+      class_exists(\FacebookAds\ParamBuilder::class);
+    }
     $normalized_payload = array();
 
     $normalized_payload['em'] = $this->normalizeHashDedup(PII_DATA_TYPE::EMAIL, $this->getEmails());
