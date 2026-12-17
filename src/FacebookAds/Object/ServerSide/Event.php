@@ -26,6 +26,8 @@ namespace FacebookAds\Object\ServerSide;
 
 use ArrayAccess;
 use FacebookAds\ParamBuilder;
+use FacebookAds\PlainDataObject;
+use FacebookAds\RequestContextAdaptor;
 
 /**
  * Server-Side Event
@@ -138,6 +140,8 @@ class Event implements ArrayAccess {
   protected $preference = null;
 
   protected $param_builder = null;
+
+  protected $request_fbp_cookie = null;
 
   /**
    * Constructor
@@ -637,7 +641,11 @@ class Event implements ArrayAccess {
     $this->context = $context;
     $this->preference = $preference ?? new Preference();
     $this->param_builder = new ParamBuilder();
-    $this->param_builder->processRequestFromContext($context);
+    $request = ($context instanceof PlainDataObject)
+      ? $context
+      : RequestContextAdaptor::extract($context);
+    $this->request_fbp_cookie = $request->cookies['_fbp'] ?? null;
+    $this->param_builder->processRequestFromContext($request);
     return $this;
   }
 
@@ -646,6 +654,9 @@ class Event implements ArrayAccess {
    * values, gated by Preference. No-op when setRequestContext was never
    * called. Idempotent: only fills fields that are currently empty, so the
    * caller's explicit values always take precedence regardless of call order.
+   * fbp is filled only from the request's own _fbp cookie: for a request
+   * without one, ParamBuilder creates a value for the caller to store as a
+   * cookie, and this SDK never sets cookies.
    */
   private function applyParamBuilderDefaults() {
     if ($this->param_builder === null) {
@@ -657,7 +668,8 @@ class Event implements ArrayAccess {
       $user_data->setFbc($builder_fbc);
     }
     $builder_fbp = $this->param_builder->getFbp();
-    if ($this->preference->isFbpAllowed() && !$user_data->getFbp() && $builder_fbp) {
+    if ($this->preference->isFbpAllowed() && !$user_data->getFbp() && $builder_fbp
+        && $this->isRequestFbpCookie($builder_fbp)) {
       $user_data->setFbp($builder_fbp);
     }
     $builder_ip = $this->param_builder->getClientIpAddress();
@@ -675,6 +687,23 @@ class Event implements ArrayAccess {
     if ($this->preference->isReferrerUrlAllowed() && !$this->getReferrerUrl() && $builder_referrer_url) {
       $this->setReferrerUrl($builder_referrer_url);
     }
+  }
+
+  /**
+   * Whether $fbp is the request's _fbp cookie, as sent or with the appendix
+   * ParamBuilder adds to it.
+   */
+  private function isRequestFbpCookie($fbp) {
+    $cookie = $this->request_fbp_cookie;
+    if (!is_string($cookie) || $cookie === '') {
+      return false;
+    }
+    if ($fbp === $cookie) {
+      return true;
+    }
+    $prefix = $cookie . '.';
+    return strpos($fbp, $prefix) === 0
+      && strpos($fbp, '.', strlen($prefix)) === false;
   }
 
   /**

@@ -319,6 +319,8 @@ $event = (new Event())
 
 Auto-fill is **gated** by the optional `Preference` allowlist, **non-destructive** (a value you set yourself is never overwritten), and **order-independent**. In PHP, `UserData` customer-information parameters (email, phone, etc.) are also normalized and SHA-256 hashed automatically via the Parameter Builder, following Meta's best practices.
 
+`fbp` comes only from the request's own `_fbp` cookie. A request without one (a first visit before the Pixel has run, a webhook, a cron job) gives no `fbp`, so set another match key on the event, such as email, phone, `external_id`, `fbc`, or the client IP address (with the user agent). The SDK fills the client IP address from the request when it is public, so only requests without a public IP are affected. The Conversions API rejects an event with no match key and returns an error for the whole request. In a batch, the other valid events are still processed only if they have an `event_id`.
+
 ## Tests
 
 The 'test' folder contains the test cases. These are logically divided in unit and integration tests.

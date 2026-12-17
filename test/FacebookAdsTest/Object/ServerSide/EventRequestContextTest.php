@@ -167,6 +167,87 @@ class EventRequestContextTest extends AbstractUnitTestCase {
       $payload['user_data']['fbp']);
   }
 
+  public function testNormalizeAutoPopulatesFbpFromCookieWithAppendix() {
+    $_SERVER = ['HTTP_HOST' => 'shop.example.com'];
+    $_COOKIE = ['_fbp' => 'fb.1.1700000000000.987654321.AQ'];
+
+    $event = (new Event())
+      ->setEventName('PageView')
+      ->setEventTime(1700000013)
+      ->setRequestContext(null);
+    $payload = $event->normalize();
+
+    $this->assertEquals(
+      'fb.1.1700000000000.987654321.AQ',
+      $payload['user_data']['fbp']);
+  }
+
+  public function testNormalizeAutoPopulatesFbpFromContextCookieHeader() {
+    $_SERVER = ['HTTP_HOST' => 'shop.example.com'];
+
+    $event = (new Event())
+      ->setEventName('PageView')
+      ->setEventTime(1700000014)
+      ->setRequestContext(
+        ['HTTP_COOKIE' => '_fbp=fb.1.1700000000000.123456789']);
+    $payload = $event->normalize();
+
+    $this->assertStringStartsWith(
+      'fb.1.1700000000000.123456789',
+      $payload['user_data']['fbp']);
+  }
+
+  public function testNormalizeKeepsFbpCookieWithV2Appendix() {
+    // A cookie ParamBuilder created and the site stored on an earlier
+    // request. Its 8-character appendix marks it newly created, but the
+    // browser has it, so it is sent unchanged.
+    $_SERVER = ['HTTP_HOST' => 'shop.example.com'];
+    $_COOKIE = ['_fbp' => 'fb.1.1700000000000.987654321.AQECAQMA'];
+
+    $event = (new Event())
+      ->setEventName('PageView')
+      ->setEventTime(1700000017)
+      ->setRequestContext(null);
+    $payload = $event->normalize();
+
+    $this->assertEquals('fb.1.1700000000000.987654321.AQECAQMA', $payload['user_data']['fbp']);
+  }
+
+  // ParamBuilder creates an _fbp when the request has no valid one and
+  // returns it for the caller to store. The SDK never sets cookies, so that
+  // value would reach Meta without reaching the browser.
+
+  public function testNormalizeSkipsFbpCreatedForRequestWithoutFbpCookie() {
+    $_SERVER = ['HTTP_HOST' => 'shop.example.com'];
+    $_COOKIE = ['_fbc' => 'fb.1.1700000000000.AbCdEf12345'];
+
+    $event = (new Event())
+      ->setEventName('PageView')
+      ->setEventTime(1700000015)
+      ->setRequestContext(null);
+    $payload = $event->normalize();
+
+    $this->assertArrayNotHasKey('fbp', $payload['user_data']);
+    $this->assertStringStartsWith(
+      'fb.1.1700000000000.AbCdEf12345',
+      $payload['user_data']['fbc']);
+  }
+
+  public function testNormalizeSkipsFbpCreatedToReplaceInvalidCookie() {
+    $_SERVER = ['HTTP_HOST' => 'shop.example.com'];
+
+    foreach (['fb.1', 'fb.1.1700000000000', 'not-an-fbp'] as $cookie) {
+      $_COOKIE = ['_fbp' => $cookie];
+      $event = (new Event())
+        ->setEventName('PageView')
+        ->setEventTime(1700000016)
+        ->setRequestContext(null);
+      $payload = $event->normalize();
+
+      $this->assertArrayNotHasKey('fbp', $payload['user_data'], $cookie);
+    }
+  }
+
   public function testNormalizeAutoPopulatesClientIpFromXForwardedFor() {
     // 203.0.113.42 is in TEST-NET-3, treated as a public IPv4 by the
     // package's IP filter.
