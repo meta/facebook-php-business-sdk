@@ -1002,7 +1002,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets an email address, in lowercase.
-   * @return string
+   * @return string|null
    */
   public function getEmail() {
     return empty($this->container['emails']) ? null : $this->container['emails'][0];
@@ -1010,7 +1010,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets a list of email addresses, in lowercase.
-   * @return string[]
+   * @return string[]|null
    */
   public function getEmails() {
     return empty($this->container['emails']) ? null : $this->container['emails'];
@@ -1018,7 +1018,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets a phone number
-   * @return string
+   * @return string|null
    */
   public function getPhone() {
     return empty($this->container['phones']) ? null : $this->container['phones'][0];
@@ -1026,7 +1026,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets a list of phone numbers
-   * @return string[]
+   * @return string[]|null
    */
   public function getPhones() {
     return empty($this->container['phones']) ? null : $this->container['phones'];
@@ -1034,7 +1034,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets gender.
-   * @return string
+   * @return string|null
    */
   public function getGender() {
     return empty($this->container['genders']) ? null : $this->container['genders'][0];
@@ -1042,7 +1042,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets a list of genders.
-   * @return string[]
+   * @return string[]|null
    */
   public function getGenders() {
     return empty($this->container['genders']) ? null : $this->container['genders'];
@@ -1050,7 +1050,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets Date Of Birth.
-   * @return string
+   * @return string|null
    */
   public function getDateOfBirth() {
     return empty($this->container['dates_of_birth']) ? null : $this->container['dates_of_birth'][0];
@@ -1058,7 +1058,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets a list of dates Of Birth.
-   * @return string[]
+   * @return string[]|null
    */
   public function getDatesOfBirth() {
     return empty($this->container['dates_of_birth']) ? null : $this->container['dates_of_birth'];
@@ -1066,7 +1066,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets Last Name.
-   * @return string
+   * @return string|null
    */
   public function getLastName() {
     return empty($this->container['last_names']) ? null : $this->container['last_names'][0];
@@ -1074,7 +1074,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets a list of Last Names.
-   * @return string[]
+   * @return string[]|null
    */
   public function getLastNames() {
     return empty($this->container['last_names']) ? null : $this->container['last_names'];
@@ -1082,7 +1082,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets First Name.
-   * @return string
+   * @return string|null
    */
   public function getFirstName() {
     return empty($this->container['first_names']) ? null : $this->container['first_names'][0];
@@ -1090,7 +1090,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets a list of First Name.
-   * @return string[]
+   * @return string[]|null
    */
   public function getFirstNames() {
     return empty($this->container['first_names']) ? null : $this->container['first_names'];
@@ -1098,7 +1098,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets city.
-   * @return string
+   * @return string|null
    */
   public function getCity() {
     return empty($this->container['cities']) ? null : $this->container['cities'][0];
@@ -1106,7 +1106,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets a list of cities.
-   * @return string[]
+   * @return string[]|null
    */
   public function getCities() {
     return empty($this->container['cities']) ? null : $this->container['cities'];
@@ -1114,7 +1114,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets state.
-   * @return string
+   * @return string|null
    */
   public function getState() {
     return empty($this->container['states']) ? null : $this->container['states'][0];
@@ -1122,7 +1122,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets a list of states.
-   * @return string[]
+   * @return string[]|null
    */
   public function getStates() {
     return empty($this->container['states']) ? null : $this->container['states'];
@@ -1130,7 +1130,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets zip code
-   * @return string
+   * @return string|null
    */
   public function getZipCode() {
     return empty($this->container['zip_codes']) ? null : $this->container['zip_codes'][0];
@@ -1138,7 +1138,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets zip codes
-   * @return string[]
+   * @return string[]|null
    */
   public function getZipCodes() {
     return empty($this->container['zip_codes']) ? null : $this->container['zip_codes'];
@@ -1146,7 +1146,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets country code.
-   * @return string
+   * @return string|null
    */
   public function getCountryCode() {
     return empty($this->container['country_codes']) ? null : $this->container['country_codes'][0];
@@ -1154,7 +1154,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets country codes.
-   * @return string[]
+   * @return string[]|null
    */
   public function getCountryCodes() {
     return empty($this->container['country_codes']) ? null : $this->container['country_codes'];
@@ -1162,7 +1162,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets Any unique ID from the advertiser, such as loyalty membership IDs, user IDs, and external cookie IDs.
-   * @return string
+   * @return string|null
    */
   public function getExternalId() {
     return empty($this->container['external_ids']) ? null : $this->container['external_ids'][0];
@@ -1170,7 +1170,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets a list of unique IDs from the advertiser, such as loyalty membership IDs, user IDs, and external cookie IDs.
-   * @return string[]
+   * @return string[]|null
    */
   public function getExternalIds() {
     return empty($this->container['external_ids']) ? null : $this->container['external_ids'];
@@ -1178,7 +1178,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets IP address of the browser corresponding to the event.
-   * @return string
+   * @return string|null
    */
   public function getClientIpAddress() {
     return $this->container['client_ip_address'];
@@ -1186,7 +1186,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets user agent for the browser corresponding to the event.
-   * @return string
+   * @return string|null
    */
   public function getClientUserAgent() {
     return $this->container['client_user_agent'];
@@ -1194,7 +1194,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets the Facebook click ID value stored in the _fbc browser cookie under your domain.
-   * @return string
+   * @return string|null
    */
   public function getFbc() {
     return $this->container['fbc'];
@@ -1202,7 +1202,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets the Facebook browser ID value stored in the _fbp browser cookie under your domain.
-   * @return string
+   * @return string|null
    */
   public function getFbp() {
     return $this->container['fbp'];
@@ -1210,7 +1210,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets the subscription ID for the user in this transaction.
-   * @return string
+   * @return string|null
    */
   public function getSubscriptionId() {
     return $this->container['subscription_id'];
@@ -1218,7 +1218,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets the FbLogin ID for the user in this transaction.
-   * @return string
+   * @return string|null
    */
   public function getFbLoginId() {
     return $this->container['fb_login_id'];
@@ -1226,7 +1226,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets the lead_id for the user in this transaction.
-   * @return string
+   * @return string|null
    */
   public function getLeadId() {
     return $this->container['lead_id'];
@@ -1234,7 +1234,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets the first 5 letters of the first name.
-   * @return string
+   * @return string|null
    */
   public function getF5first() {
     return $this->container['f5first'];
@@ -1242,7 +1242,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets the first 5 letters of the last name.
-   * @return string
+   * @return string|null
    */
   public function getF5last() {
     return $this->container['f5last'];
@@ -1250,7 +1250,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets the first initial.
-   * @return string
+   * @return string|null
    */
   public function getFi() {
     return $this->container['fi'];
@@ -1258,7 +1258,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets the date of birth day.
-   * @return string
+   * @return string|null
    */
   public function getDobd() {
     return $this->container['dobd'];
@@ -1266,7 +1266,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets the date of birth month.
-   * @return string
+   * @return string|null
    */
   public function getDobm() {
     return $this->container['dobm'];
@@ -1274,7 +1274,7 @@ class UserData implements ArrayAccess {
 
   /**
    * Gets the date of birth year.
-   * @return string
+   * @return string|null
    */
   public function getDoby() {
     return $this->container['doby'];
@@ -1282,7 +1282,7 @@ class UserData implements ArrayAccess {
 
   /**
    * The mobile advertiser id
-   * @return string
+   * @return string|null
    */
   public function getMadid() {
     return $this->container['madid'];
@@ -1290,7 +1290,7 @@ class UserData implements ArrayAccess {
 
   /**
    * ID of the person who has installed the app anonymously
-   * @return string
+   * @return string|null
    */
   public function getAnonId() {
     return $this->container['anon_id'];
@@ -1298,7 +1298,7 @@ class UserData implements ArrayAccess {
 
   /**
    * CtwaClid of the conversation that was started on WhatsApp
-   * @return string
+   * @return string|null
    */
   public function getCtwaClid() {
     return $this->container['ctwa_clid'];
@@ -1306,7 +1306,7 @@ class UserData implements ArrayAccess {
 
   /**
    * ID of the page that the ad is associated with
-   * @return string
+   * @return string|null
    */
   public function getPageId() {
     return $this->container['page_id'];
