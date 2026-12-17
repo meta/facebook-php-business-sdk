@@ -35,7 +35,7 @@ class AbstractCrudObject extends AbstractObject {
   protected $parentId;
 
   /**
-   * @deprecated deprecate constructor with null and parent_id
+   * Passing a parent ID is deprecated; use explicit creation methods instead.
    * @param string $id Optional (do not set for new objects)
    * @param string $parent_id Optional, needed for creating new objects.
    * @param Api $api The Api instance this object should use to make calls
