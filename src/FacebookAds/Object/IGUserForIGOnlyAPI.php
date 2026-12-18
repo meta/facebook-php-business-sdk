@@ -582,7 +582,6 @@ class IGUserForIGOnlyAPI extends AbstractCrudObject {
     );
     $enums = array(
       'subscribed_fields_enum' => array(
-        'agent_messages',
         'comment_poll_response',
         'comments',
         'creator_marketplace_invited_creator_onboarding',

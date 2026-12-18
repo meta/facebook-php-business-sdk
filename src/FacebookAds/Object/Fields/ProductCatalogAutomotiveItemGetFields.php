@@ -37,6 +37,7 @@ class ProductCatalogAutomotiveItemGetFields extends AbstractEnum {
   const CAPABILITIES_DISABLED_BY_USER = 'capabilities_disabled_by_user';
   const CAPABILITIES_RENDERING_CATALOG_MANAGER = 'capabilities_rendering_catalog_manager';
   const CARFAX_DEALERSHIP_ID = 'carfax_dealership_id';
+  const CATALOG_ITEM_OVERRIDES = 'catalog_item_overrides';
   const CHANNELS_TO_INTEGRITY_STATUS = 'channels_to_integrity_status';
   const COMSCORE_MARKET_CODES = 'comscore_market_codes';
   const CONDITION = 'condition';
@@ -92,6 +93,7 @@ class ProductCatalogAutomotiveItemGetFields extends AbstractEnum {
   const OFFER_DISCLAIMER = 'offer_disclaimer';
   const OFFER_DISCLAIMER_URL = 'offer_disclaimer_url';
   const OFFER_TYPE = 'offer_type';
+  const OVERRIDE_DETAILS = 'override_details';
   const PREVIOUS_CURRENCY = 'previous_currency';
   const PREVIOUS_PRICE = 'previous_price';
   const PRICE = 'price';
@@ -145,6 +147,7 @@ class ProductCatalogAutomotiveItemGetFields extends AbstractEnum {
       'capabilities_disabled_by_user' => 'list<CapabilitiesDisabledByUser>',
       'capabilities_rendering_catalog_manager' => 'list<CapabilitiesRenderingCatalogManager>',
       'carfax_dealership_id' => 'string',
+      'catalog_item_overrides' => 'object',
       'channels_to_integrity_status' => 'object',
       'comscore_market_codes' => 'list<string>',
       'condition' => 'Condition',
@@ -200,6 +203,7 @@ class ProductCatalogAutomotiveItemGetFields extends AbstractEnum {
       'offer_disclaimer' => 'string',
       'offer_disclaimer_url' => 'string',
       'offer_type' => 'OfferType',
+      'override_details' => 'object',
       'previous_currency' => 'string',
       'previous_price' => 'string',
       'price' => 'string',

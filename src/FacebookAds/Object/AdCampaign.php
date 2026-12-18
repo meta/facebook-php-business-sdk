@@ -39,10 +39,11 @@ class AdCampaign extends AbstractCrudObject {
   }
 
 
-  public function gendelete(array $fields = array(), array $params = array(), $pending = false) {
+  public function genget(array $fields = array(), array $params = array(), $pending = false) {
     $this->assureId();
 
     $param_types = array(
+      'fields' => 'string',
     );
     $enums = array(
     );
@@ -50,11 +51,11 @@ class AdCampaign extends AbstractCrudObject {
     $request = new ApiRequest(
       $this->api,
       $this->data['id'],
-      RequestInterface::METHOD_DELETE,
+      RequestInterface::METHOD_GET,
       '/',
-      new AdCampaignDelete(),
+      new AdCampaignGet(),
       'EDGE',
-      AdCampaignDelete::getFieldsEnum()->getValues(),
+      AdCampaignGet::getFieldsEnum()->getValues(),
       new TypeChecker($param_types, $enums)
     );
     $request->addParams($params);

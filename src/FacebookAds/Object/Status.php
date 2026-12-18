@@ -57,9 +57,9 @@ class Status extends AbstractCrudObject {
       $this->data['id'],
       RequestInterface::METHOD_POST,
       '/likes',
-      new Status(),
+      new AbstractCrudObject(),
       'EDGE',
-      Status::getFieldsEnum()->getValues(),
+      array(),
       new TypeChecker($param_types, $enums)
     );
     $request->addParams($params);

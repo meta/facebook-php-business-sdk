@@ -49,4 +49,7 @@ class AdSetRegionalRegulatedCategoriesValues extends AbstractEnum {
   const VALUE_25 = '25';
   const VALUE_26 = '26';
   const VALUE_27 = '27';
+  const VALUE_28 = '28';
+  const VALUE_29 = '29';
+  const VALUE_30 = '30';
 }

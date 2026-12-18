@@ -36,6 +36,7 @@ class AdVideoContainerTypeValues extends AbstractEnum {
   const ATLAS_VIDEO = 'ATLAS_VIDEO';
   const AUDIO_BROADCAST = 'AUDIO_BROADCAST';
   const AUDIO_COMMENT = 'AUDIO_COMMENT';
+  const BRAND_PITCH_SUBMISSION = 'BRAND_PITCH_SUBMISSION';
   const BROADCAST = 'BROADCAST';
   const CANVAS = 'CANVAS';
   const CMS_MEDIA_MANAGER = 'CMS_MEDIA_MANAGER';

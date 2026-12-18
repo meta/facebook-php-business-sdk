@@ -22,6 +22,7 @@ use FacebookAds\Enum\AbstractEnum;
 
 class CollaborativeAdsShareSettingsFields extends AbstractEnum {
 
+  const ADDITIONAL_UTM_PARAMS = 'additional_utm_params';
   const AGENCY_BUSINESS = 'agency_business';
   const ID = 'id';
   const PRODUCT_CATALOG_PROXY_ID = 'product_catalog_proxy_id';
@@ -31,6 +32,7 @@ class CollaborativeAdsShareSettingsFields extends AbstractEnum {
 
   public function getFieldTypes() {
     return array(
+      'additional_utm_params' => 'list<map<string, string>>',
       'agency_business' => 'Business',
       'id' => 'string',
       'product_catalog_proxy_id' => 'string',

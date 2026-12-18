@@ -14,6 +14,7 @@ use FacebookAds\Cursor;
 use FacebookAds\Http\RequestInterface;
 use FacebookAds\TypeChecker;
 use FacebookAds\Object\Fields\AdStudyFields;
+use FacebookAds\Object\Values\AdStudyExecutionOptionsValues;
 use FacebookAds\Object\Values\AdStudyTypeValues;
 
 /**
@@ -43,6 +44,7 @@ class AdStudy extends AbstractCrudObject {
 
   protected static function getReferencedEnums() {
     $ref_enums = array();
+    $ref_enums['ExecutionOptions'] = AdStudyExecutionOptionsValues::getInstance()->getValues();
     $ref_enums['Type'] = AdStudyTypeValues::getInstance()->getValues();
     return $ref_enums;
   }
@@ -227,6 +229,7 @@ class AdStudy extends AbstractCrudObject {
       'creative_test_config' => 'map',
       'description' => 'string',
       'end_time' => 'int',
+      'execution_options' => 'list<execution_options_enum>',
       'name' => 'string',
       'objectives' => 'list<Object>',
       'observation_end_time' => 'int',
@@ -235,6 +238,7 @@ class AdStudy extends AbstractCrudObject {
       'viewers' => 'list<int>',
     );
     $enums = array(
+      'execution_options_enum' => AdStudyExecutionOptionsValues::getInstance()->getValues(),
       'type_enum' => AdStudyTypeValues::getInstance()->getValues(),
     );
 

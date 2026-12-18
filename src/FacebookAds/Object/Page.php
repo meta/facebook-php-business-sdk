@@ -23,8 +23,6 @@ use FacebookAds\Object\Values\AdVideoTypeValues;
 use FacebookAds\Object\Values\AdVideoUnpublishedContentTypeValues;
 use FacebookAds\Object\Values\AdVideoUploadPhaseValues;
 use FacebookAds\Object\Values\AdVideoVideoStateValues;
-use FacebookAds\Object\Values\CommerceOrderFiltersValues;
-use FacebookAds\Object\Values\CommerceOrderStateValues;
 use FacebookAds\Object\Values\EventEventStateFilterValues;
 use FacebookAds\Object\Values\EventTimeFilterValues;
 use FacebookAds\Object\Values\EventTypeValues;
@@ -185,7 +183,7 @@ class Page extends AbstractCrudObject {
     $this->assureId();
 
     $param_types = array(
-      'ads_account_id' => 'string',
+      'ads_account_id' => 'unsigned int',
     );
     $enums = array(
     );
@@ -838,86 +836,6 @@ class Page extends AbstractCrudObject {
     return $pending ? $request : $request->execute();
   }
 
-  public function getCommerceOrders(array $fields = array(), array $params = array(), $pending = false) {
-    $this->assureId();
-
-    $param_types = array(
-      'filters' => 'list<filters_enum>',
-      'state' => 'list<state_enum>',
-      'updated_after' => 'datetime',
-      'updated_before' => 'datetime',
-    );
-    $enums = array(
-      'filters_enum' => CommerceOrderFiltersValues::getInstance()->getValues(),
-      'state_enum' => CommerceOrderStateValues::getInstance()->getValues(),
-    );
-
-    $request = new ApiRequest(
-      $this->api,
-      $this->data['id'],
-      RequestInterface::METHOD_GET,
-      '/commerce_orders',
-      new CommerceOrder(),
-      'EDGE',
-      CommerceOrder::getFieldsEnum()->getValues(),
-      new TypeChecker($param_types, $enums)
-    );
-    $request->addParams($params);
-    $request->addFields($fields);
-    return $pending ? $request : $request->execute();
-  }
-
-  public function getCommercePayouts(array $fields = array(), array $params = array(), $pending = false) {
-    $this->assureId();
-
-    $param_types = array(
-      'end_time' => 'datetime',
-      'start_time' => 'datetime',
-    );
-    $enums = array(
-    );
-
-    $request = new ApiRequest(
-      $this->api,
-      $this->data['id'],
-      RequestInterface::METHOD_GET,
-      '/commerce_payouts',
-      new CommercePayout(),
-      'EDGE',
-      CommercePayout::getFieldsEnum()->getValues(),
-      new TypeChecker($param_types, $enums)
-    );
-    $request->addParams($params);
-    $request->addFields($fields);
-    return $pending ? $request : $request->execute();
-  }
-
-  public function getCommerceTransactions(array $fields = array(), array $params = array(), $pending = false) {
-    $this->assureId();
-
-    $param_types = array(
-      'end_time' => 'datetime',
-      'payout_reference_id' => 'string',
-      'start_time' => 'datetime',
-    );
-    $enums = array(
-    );
-
-    $request = new ApiRequest(
-      $this->api,
-      $this->data['id'],
-      RequestInterface::METHOD_GET,
-      '/commerce_transactions',
-      new CommerceOrderTransactionDetail(),
-      'EDGE',
-      CommerceOrderTransactionDetail::getFieldsEnum()->getValues(),
-      new TypeChecker($param_types, $enums)
-    );
-    $request->addParams($params);
-    $request->addFields($fields);
-    return $pending ? $request : $request->execute();
-  }
-
   public function getConversations(array $fields = array(), array $params = array(), $pending = false) {
     $this->assureId();
 
@@ -1244,9 +1162,9 @@ class Page extends AbstractCrudObject {
       $this->data['id'],
       RequestInterface::METHOD_POST,
       '/extend_thread_control',
-      new Page(),
+      new AbstractCrudObject(),
       'EDGE',
-      Page::getFieldsEnum()->getValues(),
+      array(),
       new TypeChecker($param_types, $enums)
     );
     $request->addParams($params);

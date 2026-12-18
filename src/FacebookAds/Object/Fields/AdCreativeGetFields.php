@@ -27,6 +27,7 @@ class AdCreativeGetFields extends AbstractEnum {
   const ACTOR_TYPE = 'actor_type';
   const AD_DISCLAIMER_SPEC = 'ad_disclaimer_spec';
   const ADLABELS = 'adlabels';
+  const APP_EXPERIENCE_SPEC = 'app_experience_spec';
   const APPLINK_TREATMENT = 'applink_treatment';
   const ASSET_FEED_SPEC = 'asset_feed_spec';
   const AUTHORIZATION_CATEGORY = 'authorization_category';
@@ -58,6 +59,7 @@ class AdCreativeGetFields extends AbstractEnum {
   const IMAGE_CROPS = 'image_crops';
   const IMAGE_HASH = 'image_hash';
   const IMAGE_URL = 'image_url';
+  const INSTAGRAM_ACTOR_ID = 'instagram_actor_id';
   const INSTAGRAM_BRANDED_CONTENT = 'instagram_branded_content';
   const INSTAGRAM_PERMALINK_URL = 'instagram_permalink_url';
   const INSTAGRAM_USER_ID = 'instagram_user_id';
@@ -82,6 +84,7 @@ class AdCreativeGetFields extends AbstractEnum {
   const PLATFORM_CUSTOMIZATIONS = 'platform_customizations';
   const PLAYABLE_ASSET_ID = 'playable_asset_id';
   const PORTRAIT_CUSTOMIZATIONS = 'portrait_customizations';
+  const PRODUCT_DATA = 'product_data';
   const PRODUCT_SET_ID = 'product_set_id';
   const PRODUCT_SUGGESTION_SETTINGS = 'product_suggestion_settings';
   const RECOMMENDER_SETTINGS = 'recommender_settings';
@@ -111,6 +114,7 @@ class AdCreativeGetFields extends AbstractEnum {
       'actor_type' => 'ActorType',
       'ad_disclaimer_spec' => 'object',
       'adlabels' => 'list<object>',
+      'app_experience_spec' => 'object',
       'applink_treatment' => 'ApplinkTreatment',
       'asset_feed_spec' => 'object',
       'authorization_category' => 'AuthorizationCategory',
@@ -142,6 +146,7 @@ class AdCreativeGetFields extends AbstractEnum {
       'image_crops' => 'object',
       'image_hash' => 'string',
       'image_url' => 'string',
+      'instagram_actor_id' => 'int',
       'instagram_branded_content' => 'object',
       'instagram_permalink_url' => 'string',
       'instagram_user_id' => 'int',
@@ -166,6 +171,7 @@ class AdCreativeGetFields extends AbstractEnum {
       'platform_customizations' => 'object',
       'playable_asset_id' => 'int',
       'portrait_customizations' => 'object',
+      'product_data' => 'list<object>',
       'product_set_id' => 'int',
       'product_suggestion_settings' => 'object',
       'recommender_settings' => 'object',
@@ -178,7 +184,7 @@ class AdCreativeGetFields extends AbstractEnum {
       'template_url_spec' => 'object',
       'threads_media_id' => 'int',
       'threads_user_id' => 'int',
-      'thumbnail_id' => 'int',
+      'thumbnail_id' => 'string',
       'thumbnail_url' => 'string',
       'title' => 'string',
       'uca_draft_version' => 'int',

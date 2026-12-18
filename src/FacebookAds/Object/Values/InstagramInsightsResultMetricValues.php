@@ -22,6 +22,8 @@ use FacebookAds\Enum\AbstractEnum;
  */
 class InstagramInsightsResultMetricValues extends AbstractEnum {
 
+  const COMBINED_FOLLOWS = 'combined_follows';
+  const COMBINED_VIEWS = 'combined_views';
   const COMMENTS = 'comments';
   const CROSSPOSTED_VIEWS = 'crossposted_views';
   const FACEBOOK_VIEWS = 'facebook_views';

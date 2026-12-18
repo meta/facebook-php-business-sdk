@@ -82,6 +82,7 @@ class AdsInsightsBreakdownsValues extends AbstractEnum {
   const MEDIA_TYPE = 'media_type';
   const MMM = 'mmm';
   const MSA_SELLER_NAME = 'msa_seller_name';
+  const NET_NEW_REACH_PERIOD_START = 'net_new_reach_period_start';
   const OVERLAP_SEGMENT = 'overlap_segment';
   const PA_CREATOR_IG_HANDLE = 'pa_creator_ig_handle';
   const PLACE_PAGE_ID = 'place_page_id';

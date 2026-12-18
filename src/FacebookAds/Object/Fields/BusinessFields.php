@@ -45,6 +45,8 @@ class BusinessFields extends AbstractEnum {
   const VERTICAL = 'vertical';
   const VERTICAL_ID = 'vertical_id';
   const WHATSAPP_BUSINESS_MANAGER_MESSAGING_LIMIT = 'whatsapp_business_manager_messaging_limit';
+  const BUSINESS = 'business';
+  const PERMITTED_TASKS = 'permitted_tasks';
 
   public function getFieldTypes() {
     return array(
@@ -71,6 +73,8 @@ class BusinessFields extends AbstractEnum {
       'vertical' => 'string',
       'vertical_id' => 'unsigned int',
       'whatsapp_business_manager_messaging_limit' => 'WhatsappBusinessManagerMessagingLimit',
+      'business' => 'string',
+      'permitted_tasks' => 'list<PermittedTasks>',
     );
   }
 }

@@ -15,8 +15,6 @@ use FacebookAds\Http\RequestInterface;
 use FacebookAds\TypeChecker;
 use FacebookAds\Object\Fields\CommerceMerchantSettingsFields;
 use FacebookAds\Object\Values\CommerceMerchantSettingsMerchantStatusValues;
-use FacebookAds\Object\Values\CommerceOrderFiltersValues;
-use FacebookAds\Object\Values\CommerceOrderStateValues;
 
 /**
  * This class is auto-generated.
@@ -42,60 +40,6 @@ class CommerceMerchantSettings extends AbstractCrudObject {
     return $ref_enums;
   }
 
-
-  public function getCommerceOrders(array $fields = array(), array $params = array(), $pending = false) {
-    $this->assureId();
-
-    $param_types = array(
-      'filters' => 'list<filters_enum>',
-      'state' => 'list<state_enum>',
-      'updated_after' => 'datetime',
-      'updated_before' => 'datetime',
-    );
-    $enums = array(
-      'filters_enum' => CommerceOrderFiltersValues::getInstance()->getValues(),
-      'state_enum' => CommerceOrderStateValues::getInstance()->getValues(),
-    );
-
-    $request = new ApiRequest(
-      $this->api,
-      $this->data['id'],
-      RequestInterface::METHOD_GET,
-      '/commerce_orders',
-      new CommerceOrder(),
-      'EDGE',
-      CommerceOrder::getFieldsEnum()->getValues(),
-      new TypeChecker($param_types, $enums)
-    );
-    $request->addParams($params);
-    $request->addFields($fields);
-    return $pending ? $request : $request->execute();
-  }
-
-  public function getCommercePayouts(array $fields = array(), array $params = array(), $pending = false) {
-    $this->assureId();
-
-    $param_types = array(
-      'end_time' => 'datetime',
-      'start_time' => 'datetime',
-    );
-    $enums = array(
-    );
-
-    $request = new ApiRequest(
-      $this->api,
-      $this->data['id'],
-      RequestInterface::METHOD_GET,
-      '/commerce_payouts',
-      new CommercePayout(),
-      'EDGE',
-      CommercePayout::getFieldsEnum()->getValues(),
-      new TypeChecker($param_types, $enums)
-    );
-    $request->addParams($params);
-    $request->addFields($fields);
-    return $pending ? $request : $request->execute();
-  }
 
   public function getOrderManagementApps(array $fields = array(), array $params = array(), $pending = false) {
     $this->assureId();

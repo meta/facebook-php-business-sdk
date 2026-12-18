@@ -14,6 +14,7 @@ use FacebookAds\Cursor;
 use FacebookAds\Http\RequestInterface;
 use FacebookAds\TypeChecker;
 use FacebookAds\Object\Fields\UserFields;
+use FacebookAds\Object\Values\AdStudyExecutionOptionsValues;
 use FacebookAds\Object\Values\AdStudyTypeValues;
 use FacebookAds\Object\Values\AdVideoContainerTypeValues;
 use FacebookAds\Object\Values\AdVideoContentCategoryValues;
@@ -116,9 +117,9 @@ class User extends AbstractCrudObject {
       $this->data['id'],
       RequestInterface::METHOD_POST,
       '/access_tokens',
-      new User(),
+      new AbstractCrudObject(),
       'EDGE',
-      User::getFieldsEnum()->getValues(),
+      array(),
       new TypeChecker($param_types, $enums)
     );
     $request->addParams($params);
@@ -225,6 +226,7 @@ class User extends AbstractCrudObject {
       'creative_test_config' => 'map',
       'description' => 'string',
       'end_time' => 'int',
+      'execution_options' => 'list<execution_options_enum>',
       'name' => 'string',
       'objectives' => 'list<Object>',
       'observation_end_time' => 'int',
@@ -233,6 +235,7 @@ class User extends AbstractCrudObject {
       'viewers' => 'list<int>',
     );
     $enums = array(
+      'execution_options_enum' => AdStudyExecutionOptionsValues::getInstance()->getValues(),
       'type_enum' => AdStudyTypeValues::getInstance()->getValues(),
     );
 

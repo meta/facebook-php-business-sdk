@@ -62,6 +62,7 @@ class BusinessOwnedProductCatalogsPostFields extends AbstractEnum {
   const EXTERNAL_EVENT_SOURCES = 'external_event_sources';
   const FALLBACK_IMAGE_URL = 'fallback_image_url';
   const FEED_COUNT = 'feed_count';
+  const FLIGHTS = 'flights';
   const HAS_EXTERNAL_EVENT_SOURCE_ASSOCIATED_SKIP_PRIVACY = 'has_external_event_source_associated_skip_privacy';
   const HAS_ISSUES = 'has_issues';
   const HAS_LOCALIZED_OVERRIDES = 'has_localized_overrides';
@@ -70,6 +71,7 @@ class BusinessOwnedProductCatalogsPostFields extends AbstractEnum {
   const HOTELS = 'hotels';
   const HPI_COUNT = 'hpi_count';
   const ID = 'id';
+  const INTERNAL_CATALOG_SEGMENT_USE_CASES = 'internal_catalog_segment_use_cases';
   const IS_CATALOG_SEGMENT = 'is_catalog_segment';
   const IS_ELIGIBLE_FOR_CATEGORY_TARGETING = 'is_eligible_for_category_targeting';
   const IS_ELIGIBLE_FOR_CHECKOUT = 'is_eligible_for_checkout';
@@ -91,6 +93,7 @@ class BusinessOwnedProductCatalogsPostFields extends AbstractEnum {
   const SUB_VERTICAL = 'sub_vertical';
   const SUGGESTED_CONVERSION_EVENT = 'suggested_conversion_event';
   const USER_TASKS = 'user_tasks';
+  const VEHICLE_OFFERS = 'vehicle_offers';
   const VEHICLES = 'vehicles';
   const VERTICAL = 'vertical';
   const WEBSITE_ONBOARDING_SETTINGS = 'website_onboarding_settings';
@@ -137,6 +140,7 @@ class BusinessOwnedProductCatalogsPostFields extends AbstractEnum {
       'external_event_sources' => 'object',
       'fallback_image_url' => 'list<string>',
       'feed_count' => 'int',
+      'flights' => 'object',
       'has_external_event_source_associated_skip_privacy' => 'bool',
       'has_issues' => 'bool',
       'has_localized_overrides' => 'bool',
@@ -145,6 +149,7 @@ class BusinessOwnedProductCatalogsPostFields extends AbstractEnum {
       'hotels' => 'object',
       'hpi_count' => 'int',
       'id' => 'int',
+      'internal_catalog_segment_use_cases' => 'list<string>',
       'is_catalog_segment' => 'bool',
       'is_eligible_for_category_targeting' => 'bool',
       'is_eligible_for_checkout' => 'bool',
@@ -166,6 +171,7 @@ class BusinessOwnedProductCatalogsPostFields extends AbstractEnum {
       'sub_vertical' => 'string',
       'suggested_conversion_event' => 'SuggestedConversionEvent',
       'user_tasks' => 'object',
+      'vehicle_offers' => 'object',
       'vehicles' => 'object',
       'vertical' => 'string',
       'website_onboarding_settings' => 'object',

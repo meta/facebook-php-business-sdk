@@ -27,6 +27,7 @@ class AdCreativeLinkDataCallToActionValueFields extends AbstractEnum {
   const APP_LINK = 'app_link';
   const APPLICATION = 'application';
   const EVENT_ID = 'event_id';
+  const INSTAGRAM_PROFILE_CTA_DESTINATION = 'instagram_profile_cta_destination';
   const IOS_URL = 'ios_url';
   const LAND_ON_WHATSAPP_CATALOG = 'land_on_whatsapp_catalog';
   const LAND_ON_WHATSAPP_PROFILE = 'land_on_whatsapp_profile';
@@ -46,6 +47,7 @@ class AdCreativeLinkDataCallToActionValueFields extends AbstractEnum {
       'app_link' => 'string',
       'application' => 'string',
       'event_id' => 'string',
+      'instagram_profile_cta_destination' => 'string',
       'ios_url' => 'string',
       'land_on_whatsapp_catalog' => 'int',
       'land_on_whatsapp_profile' => 'int',

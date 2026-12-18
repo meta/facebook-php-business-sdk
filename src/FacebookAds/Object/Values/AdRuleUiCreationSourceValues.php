@@ -22,6 +22,7 @@ use FacebookAds\Enum\AbstractEnum;
  */
 class AdRuleUiCreationSourceValues extends AbstractEnum {
 
+  const ADS_MCP = 'ADS_MCP';
   const AM_ACCOUNT_OVERVIEW_RECOMMENDATIONS = 'AM_ACCOUNT_OVERVIEW_RECOMMENDATIONS';
   const AM_ACTIVITY_HISTORY_TABLE = 'AM_ACTIVITY_HISTORY_TABLE';
   const AM_AD_OBJECT_NAME_CARD = 'AM_AD_OBJECT_NAME_CARD';

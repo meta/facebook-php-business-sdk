@@ -32,6 +32,7 @@ class AdPromotedObjectFields extends AbstractEnum {
   const CUSTOM_EVENT_TYPE = 'custom_event_type';
   const DATASET_SPLIT_ID = 'dataset_split_id';
   const DATASET_SPLIT_IDS = 'dataset_split_ids';
+  const DATASET_SPLIT_SPECS = 'dataset_split_specs';
   const EVENT_ID = 'event_id';
   const FULL_FUNNEL_OBJECTIVE = 'full_funnel_objective';
   const FUNDRAISER_CAMPAIGN_ID = 'fundraiser_campaign_id';
@@ -88,6 +89,7 @@ class AdPromotedObjectFields extends AbstractEnum {
       'custom_event_type' => 'CustomEventType',
       'dataset_split_id' => 'string',
       'dataset_split_ids' => 'list<string>',
+      'dataset_split_specs' => 'list<map<string, string>>',
       'event_id' => 'string',
       'full_funnel_objective' => 'FullFunnelObjective',
       'fundraiser_campaign_id' => 'string',

@@ -48,6 +48,7 @@ class WhatsAppBusinessAccountFields extends AbstractEnum {
   const PRIMARY_FUNDING_ID = 'primary_funding_id';
   const PURCHASE_ORDER_NUMBER = 'purchase_order_number';
   const SERVICE_PRICING_POLICY = 'service_pricing_policy';
+  const SERVICE_PRICING_POLICY_INFO = 'service_pricing_policy_info';
   const STATUS = 'status';
   const TEMPLATE_AUTO_ARCHIVAL_ENABLED = 'template_auto_archival_enabled';
   const TIMEZONE_ID = 'timezone_id';
@@ -82,6 +83,7 @@ class WhatsAppBusinessAccountFields extends AbstractEnum {
       'primary_funding_id' => 'string',
       'purchase_order_number' => 'string',
       'service_pricing_policy' => 'string',
+      'service_pricing_policy_info' => 'Object',
       'status' => 'string',
       'template_auto_archival_enabled' => 'bool',
       'timezone_id' => 'string',

@@ -25,7 +25,6 @@ use FacebookAds\Object\Values\AdAccountCurrencyValues;
 use FacebookAds\Object\Values\AdAccountDeliveryEstimateOptimizationGoalValues;
 use FacebookAds\Object\Values\AdAccountMatchedSearchApplicationsEdgeDataAppStoreValues;
 use FacebookAds\Object\Values\AdAccountMatchedSearchApplicationsEdgeDataStoresToFilterValues;
-use FacebookAds\Object\Values\AdAccountPermittedTasksValues;
 use FacebookAds\Object\Values\AdAccountRecommendationsRecommendationNamesValues;
 use FacebookAds\Object\Values\AdAccountRecommendationsRecommendationStagesValues;
 use FacebookAds\Object\Values\AdAccountSubtypeValues;
@@ -85,6 +84,7 @@ use FacebookAds\Object\Values\AdsValueAdjustmentRuleCollectionStatusValues;
 use FacebookAds\Object\Values\AsyncRequestStatusValues;
 use FacebookAds\Object\Values\AsyncRequestTypeValues;
 use FacebookAds\Object\Values\BusinessOwnedObjectOnBehalfOfRequestStatusValues;
+use FacebookAds\Object\Values\BusinessPermittedTasksValues;
 use FacebookAds\Object\Values\CampaignBidStrategyValues;
 use FacebookAds\Object\Values\CampaignDatePresetValues;
 use FacebookAds\Object\Values\CampaignEffectiveStatusValues;
@@ -140,7 +140,6 @@ class AdAccount extends AbstractCrudObject {
   protected static function getReferencedEnums() {
     $ref_enums = array();
     $ref_enums['Currency'] = AdAccountCurrencyValues::getInstance()->getValues();
-    $ref_enums['PermittedTasks'] = AdAccountPermittedTasksValues::getInstance()->getValues();
     $ref_enums['Tasks'] = AdAccountTasksValues::getInstance()->getValues();
     $ref_enums['BrandSafetyContentFilterLevels'] = AdAccountBrandSafetyContentFilterLevelsValues::getInstance()->getValues();
     $ref_enums['ClaimObjective'] = AdAccountClaimObjectiveValues::getInstance()->getValues();
@@ -1235,6 +1234,9 @@ class AdAccount extends AbstractCrudObject {
         '25',
         '26',
         '27',
+        '28',
+        '29',
+        '30',
       ),
       'status_enum' => array(
         'ACTIVE',
@@ -1604,7 +1606,7 @@ class AdAccount extends AbstractCrudObject {
       'permitted_tasks' => 'list<permitted_tasks_enum>',
     );
     $enums = array(
-      'permitted_tasks_enum' => AdAccountPermittedTasksValues::getInstance()->getValues(),
+      'permitted_tasks_enum' => BusinessPermittedTasksValues::getInstance()->getValues(),
     );
 
     $request = new ApiRequest(
@@ -1612,9 +1614,9 @@ class AdAccount extends AbstractCrudObject {
       $this->data['id'],
       RequestInterface::METHOD_POST,
       '/agencies',
-      new AdAccount(),
+      new Business(),
       'EDGE',
-      AdAccount::getFieldsEnum()->getValues(),
+      Business::getFieldsEnum()->getValues(),
       new TypeChecker($param_types, $enums)
     );
     $request->addParams($params);

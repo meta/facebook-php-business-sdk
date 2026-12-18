@@ -316,9 +316,9 @@ class IGUser extends AbstractCrudObject {
       $this->data['id'],
       RequestInterface::METHOD_POST,
       '/business_messaging_feature_status',
-      new IGUser(),
+      new AbstractCrudObject(),
       'EDGE',
-      IGUser::getFieldsEnum()->getValues(),
+      array(),
       new TypeChecker($param_types, $enums)
     );
     $request->addParams($params);

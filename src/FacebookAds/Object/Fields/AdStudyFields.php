@@ -43,6 +43,7 @@ class AdStudyFields extends AbstractEnum {
   const CELLS = 'cells';
   const CONFIDENCE_LEVEL = 'confidence_level';
   const CREATIVE_TEST_CONFIG = 'creative_test_config';
+  const EXECUTION_OPTIONS = 'execution_options';
   const OBJECTIVES = 'objectives';
   const VIEWERS = 'viewers';
 
@@ -69,6 +70,7 @@ class AdStudyFields extends AbstractEnum {
       'cells' => 'list<Object>',
       'confidence_level' => 'float',
       'creative_test_config' => 'map',
+      'execution_options' => 'list<ExecutionOptions>',
       'objectives' => 'list<Object>',
       'viewers' => 'list<int>',
     );

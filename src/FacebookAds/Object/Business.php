@@ -20,6 +20,7 @@ use FacebookAds\Object\Values\AdNetworkAnalyticsSyncQueryResultBreakdownsValues;
 use FacebookAds\Object\Values\AdNetworkAnalyticsSyncQueryResultMetricsValues;
 use FacebookAds\Object\Values\AdNetworkAnalyticsSyncQueryResultOrderingColumnValues;
 use FacebookAds\Object\Values\AdNetworkAnalyticsSyncQueryResultOrderingTypeValues;
+use FacebookAds\Object\Values\AdStudyExecutionOptionsValues;
 use FacebookAds\Object\Values\AdStudyTypeValues;
 use FacebookAds\Object\Values\AdVideoContainerTypeValues;
 use FacebookAds\Object\Values\AdVideoContentCategoryValues;
@@ -77,6 +78,13 @@ use FacebookAds\Object\Values\WhatsAppBusinessPreVerifiedPhoneNumberCodeVerifica
 class Business extends AbstractCrudObject {
 
   /**
+   * @deprecated getEndpoint function is deprecated
+   */
+  protected function getEndpoint() {
+    return 'agencies';
+  }
+
+  /**
    * @return BusinessFields
    */
   public static function getFieldsEnum() {
@@ -87,9 +95,9 @@ class Business extends AbstractCrudObject {
     $ref_enums = array();
     $ref_enums['VerificationStatus'] = BusinessVerificationStatusValues::getInstance()->getValues();
     $ref_enums['WhatsappBusinessManagerMessagingLimit'] = BusinessWhatsappBusinessManagerMessagingLimitValues::getInstance()->getValues();
+    $ref_enums['PermittedTasks'] = BusinessPermittedTasksValues::getInstance()->getValues();
     $ref_enums['TwoFactorType'] = BusinessTwoFactorTypeValues::getInstance()->getValues();
     $ref_enums['Vertical'] = BusinessVerticalValues::getInstance()->getValues();
-    $ref_enums['PermittedTasks'] = BusinessPermittedTasksValues::getInstance()->getValues();
     $ref_enums['SurveyBusinessType'] = BusinessSurveyBusinessTypeValues::getInstance()->getValues();
     $ref_enums['TimezoneId'] = BusinessTimezoneIdValues::getInstance()->getValues();
     $ref_enums['PagePermittedTasks'] = BusinessPagePermittedTasksValues::getInstance()->getValues();
@@ -260,6 +268,7 @@ class Business extends AbstractCrudObject {
       'creative_test_config' => 'map',
       'description' => 'string',
       'end_time' => 'int',
+      'execution_options' => 'list<execution_options_enum>',
       'name' => 'string',
       'objectives' => 'list<Object>',
       'observation_end_time' => 'int',
@@ -268,6 +277,7 @@ class Business extends AbstractCrudObject {
       'viewers' => 'list<int>',
     );
     $enums = array(
+      'execution_options_enum' => AdStudyExecutionOptionsValues::getInstance()->getValues(),
       'type_enum' => AdStudyTypeValues::getInstance()->getValues(),
     );
 
@@ -1182,7 +1192,7 @@ class Business extends AbstractCrudObject {
     $param_types = array(
       'request_role' => 'request_role_enum',
       'since' => 'datetime',
-      'source' => 'source_enum',
+      'source' => 'list<source_enum>',
       'status' => 'string',
       'until' => 'datetime',
     );

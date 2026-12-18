@@ -73,6 +73,9 @@ class AdsInsightsFields extends AbstractEnum {
   const CONFIGURABLE_CREATIVE_FORMAT_PERFORMANCE_CONVERTERS = 'configurable_creative_format_performance_converters';
   const CONFIGURABLE_CREATIVE_FORMAT_PERFORMANCE_IMPRESSIONS = 'configurable_creative_format_performance_impressions';
   const CONFIGURABLE_CREATIVE_FORMAT_PERFORMANCE_SPEND = 'configurable_creative_format_performance_spend';
+  const CONFIGURABLE_NET_NEW_REACH = 'configurable_net_new_reach';
+  const CONFIGURABLE_NET_NEW_REACH_FRACTION = 'configurable_net_new_reach_fraction';
+  const CONFIGURABLE_NET_NEW_REACH_RETURNING = 'configurable_net_new_reach_returning';
   const CONFIGURABLE_PLACEMENT_PTC_CONVERSIONS = 'configurable_placement_ptc_conversions';
   const CONFIGURABLE_PLACEMENT_PTC_CONVERTERS = 'configurable_placement_ptc_converters';
   const CONFIGURABLE_PLACEMENT_PTC_REACH = 'configurable_placement_ptc_reach';
@@ -309,10 +312,13 @@ class AdsInsightsFields extends AbstractEnum {
       'configurable_audience_overlap_with_conv_exposure_reach' => 'string',
       'configurable_creative_format_performance_adset_count' => 'string',
       'configurable_creative_format_performance_clicks' => 'string',
-      'configurable_creative_format_performance_conversions' => 'string',
-      'configurable_creative_format_performance_converters' => 'string',
+      'configurable_creative_format_performance_conversions' => 'list<AdsActionStats>',
+      'configurable_creative_format_performance_converters' => 'list<AdsActionStats>',
       'configurable_creative_format_performance_impressions' => 'string',
       'configurable_creative_format_performance_spend' => 'string',
+      'configurable_net_new_reach' => 'string',
+      'configurable_net_new_reach_fraction' => 'string',
+      'configurable_net_new_reach_returning' => 'string',
       'configurable_placement_ptc_conversions' => 'string',
       'configurable_placement_ptc_converters' => 'string',
       'configurable_placement_ptc_reach' => 'string',
